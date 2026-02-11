@@ -2,6 +2,7 @@
 export interface BibleBook {
   name: string;
   chapters: number;
+  testament: 'Old' | 'New';
 }
 
 export interface Verse {
@@ -16,6 +17,7 @@ export interface ChapterData {
   reference: string;
   verses: Verse[];
   text: string;
+  translation_name: string;
 }
 
 export interface DailyStudy {
@@ -27,11 +29,14 @@ export interface DailyStudy {
   timestamp: number;
 }
 
+export type QuizDifficulty = 'Easy' | 'Medium' | 'Hard';
+
 export interface QuizQuestion {
   question: string;
   options: string[];
   correctAnswerIndex: number;
   explanation: string;
+  difficulty?: QuizDifficulty;
 }
 
 export interface ChatMessage {
@@ -42,7 +47,20 @@ export interface ChatMessage {
 export enum AppTab {
   Home = 'home',
   Bible = 'bible',
-  Study = 'study',
+  Search = 'search',
   Quiz = 'quiz',
   Chat = 'chat'
+}
+
+export type Translation = 'kjv' | 'web' | 'bbe' | 'almeida';
+
+export interface SearchResult {
+  reference: string;
+  text: string;
+}
+
+export interface CrossReference {
+  reference: string;
+  reason: string;
+  text?: string;
 }
